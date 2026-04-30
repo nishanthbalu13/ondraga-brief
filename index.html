@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- BASE:START (managed by Coding Agent — do not edit) -->
+<base href="/ondraga-brief/">
+<!-- BASE:END -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+
+<!-- SEO Meta Tags -->
+<title>The Adoption Window — Independent Cinema and AI Infrastructure</title>
+<meta property="og:title" content="The Adoption Window — Independent Cinema and AI Infrastructure" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Adoption Window — Independent Cinema and AI Infrastructure" />
+<!-- End SEO Meta Tags -->
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://app.tarsx.ai/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=3666');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='cwrJvzv';
+  var apiBase='https://app.tarsx.ai';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">Thank you for purchasing '+pName.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'.</p><button onclick="document.getElementById(\'payment-success-overlay\').remove();window.history.replaceState({},\'\',window.location.pathname);" style="padding:12px 32px;font-size:16px;font-weight:600;background:#16a34a;color:white;border:none;border-radius:8px;cursor:pointer;">Continue</button></div>';
+      document.body.appendChild(overlay);
+    }
+  });
+})();
+</script>  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="cover">
+  <div class="cover-top">
+    <span><span class="cover-mark">●</span> Prepared for Ondraga Entertainment</span>
+    <span>04.2026 · v1</span>
+  </div>
+  <div class="cover-center">
+    <div class="cover-eyebrow">A note on AI and the production house</div>
+    <h1 class="cover-title">The Adoption Window: Independent Cinema and AI Infrastructure</h1>
+    <p class="cover-sub">Where AI sits in the production landscape today, and the four-year window in which an independent house can build infrastructure that compounds.</p>
+    <div class="cover-spec">
+      <div class="cover-spec-item">
+        <span class="cover-spec-label">Type</span>
+        <span class="cover-spec-value">Strategic note</span>
+      </div>
+      <div class="cover-spec-item">
+        <span class="cover-spec-label">Read time</span>
+        <span class="cover-spec-value">~10 minutes</span>
+      </div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <div>
+      <strong>Nishanth Balu</strong>
+      Founder · TarsX
+    </div>
+    <div style="text-align: right;">
+      <strong>tarsx.ai</strong>
+      Global operations
+    </div>
+  </div>
+</header>
+<section class="section reveal">
+  <div class="section-marker">
+    <span class="num">§ 01</span>
+    <span class="divider"></span>
+    <span>Where AI stands today</span>
+  </div>
+  <h2 class="headline">AI feels everywhere from inside the field. From outside, it is still a minority technology.</h2>
+  <p>One in six humans uses AI. One in two hundred pays for it. One in two thousand builds with it. The map below scales humanity to 2,500 dots — each dot is roughly 3.2 million people. Hover the legend to isolate any tier.</p>
+  <div class="stat-row">
+    <div class="stat-block">
+      <div class="stat-value">16.3%</div>
+      <div class="stat-label">Of working-age population uses AI tools</div>
+      <div class="stat-source">Microsoft AI Diffusion Report · Jan 2026</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-value">~0.5%</div>
+      <div class="stat-label">Of humanity holds a paid AI subscription</div>
+      <div class="stat-source">Aggregated subscriber data · 2025</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-value">~0.05%</div>
+      <div class="stat-label">Of humanity builds with AI infrastructure</div>
+      <div class="stat-source">Enterprise account data · 2025–26</div>
+    </div>
+  </div>
+  <div class="component">
+    <div class="component-header">
+      <div class="component-title">Each unit represents ~3.2 million people. Hover any tier in the legend to isolate it.</div>
+      <div class="component-meta">2,500 units · 8.1B humans</div>
+    </div>
+    <div class="component-body">
+      <svg class="dotgrid-canvas" viewBox="0 0 700 380" preserveAspectRatio="xMidYMid meet" id="dotgrid"></svg>
+      <div class="dotgrid-legend" id="dotgrid-legend">
+        <div class="legend-item" data-tier="never">
+          <span class="legend-swatch never"></span>
+          <span>Never used AI</span>
+          <span class="legend-value">~6.8B (83.7%)</span>
+        </div>
+        <div class="legend-item" data-tier="free">
+          <span class="legend-swatch free"></span>
+          <span>Free user</span>
+          <span class="legend-value">~1.28B (15.8%)</span>
+        </div>
+        <div class="legend-item" data-tier="paid">
+          <span class="legend-swatch paid"></span>
+          <span>Paid subscriber</span>
+          <span class="legend-value">~35–50M (0.5%)</span>
+        </div>
+        <div class="legend-item" data-tier="builds">
+          <span class="legend-swatch builds"></span>
+          <span>Builds with AI</span>
+          <span class="legend-value">~3–5M (0.05%)</span>
+        </div>
+      </div>
+      <div class="dotgrid-hint">Hover a row above to isolate that tier</div>
+    </div>
+    <div class="component-footer">
+      The single red unit at the bottom-right represents <em>everyone in the world building with AI infrastructure today</em>. Joining this tier in 2026 is not joining a crowded field. It is occupying space that is statistically empty.
+    </div>
+  </div>
+</section>
+<section class="section reveal">
+  <div class="section-marker">
+    <span class="num">§ 02</span>
+    <span class="divider"></span>
+    <span>AI in film</span>
+  </div>
+  <h2 class="headline">The film industry runs at two speeds. Major studios at the front. Independents at the rear.</h2>
+  <p>Hollywood-scale operations have integrated AI across pipeline at majority levels. Independent production lags by an order of magnitude. Tamil independent cinema sits at the floor. Click any row below to see who's behind that number.</p>
+  <div class="component">
+    <div class="component-header">
+      <div class="component-title">AI integration by production tier — click any row to expand</div>
+      <div class="component-meta">2025/26 data</div>
+    </div>
+    <div class="component-body">
+      <div class="industry-row" data-row="hollywood">
+        <div class="industry-label">
+          <strong>Hollywood studios</strong>
+          <span class="sublabel">Pipeline integration · any stage</span>
+        </div>
+        <div class="industry-bar-track">
+          <div class="industry-bar-fill high" style="width: 62%;"></div>
+        </div>
+        <div class="industry-value">62%</div>
+      </div>
+      <div class="industry-detail" data-detail="hollywood">
+        <strong>Who's behind this number</strong>
+        Disney announced a $1B partnership with frontier AI providers in 2025, defended to shareholders Q1 2026. Sony Pictures, Amazon, and Warner Bros. have integrated AI across post-production, marketing, and audience analytics. Lionsgate uses generative AI for script analysis, audience modeling, and IP discovery across its catalog.
+        <div class="cite" style="margin-top: 0.6rem;">PwC Film Production Survey · 2025</div>
+      </div>
+      <div class="industry-row" data-row="trailers">
+        <div class="industry-label">
+          <strong>Major studio trailers</strong>
+          <span class="sublabel">AI-assisted production</span>
+        </div>
+        <div class="industry-bar-track">
+          <div class="industry-bar-fill high" style="width: 60%;"></div>
+        </div>
+        <div class="industry-value">60%</div>
+      </div>
+      <div class="industry-detail" data-detail="trailers">
+        <strong>What this includes</strong>
+        Cut sequencing, beat detection, voiceover generation, and audience segment-targeted versioning. Most major-studio trailers in 2025 used at least one AI-driven step in production.
+        <div class="cite" style="margin-top: 0.6rem;">Variety · 2025</div>
+      </div>
+      <div class="industry-row" data-row="script">
+        <div class="industry-label">
+          <strong>Script breakdown · industry-wide</strong>
+          <span class="sublabel">AI for character / structural analysis</span>
+        </div>
+        <div class="industry-bar-track">
+          <div class="industry-bar-fill mid" style="width: 44%;"></div>
+        </div>
+        <div class="industry-value">44%</div>
+      </div>
+      <div class="industry-detail" data-detail="script">
+        <strong>Across film and television</strong>
+        Pre-production teams use AI to analyze scripts for character arcs, scene economics, location complexity, and shooting schedule optimization. The use case has crossed the threshold from experimental to standard at major studios.
+        <div class="cite" style="margin-top: 0.6rem;">Industry aggregate data · Feb 2026</div>
+      </div>
+      <div class="industry-row" data-row="indian">
+        <div class="industry-label">
+          <strong>Indian major studios</strong>
+          <span class="sublabel">Aggressive experimentation programs</span>
+        </div>
+        <div class="industry-bar-track">
+          <div class="industry-bar-fill mid" style="width: 38%;"></div>
+        </div>
+        <div class="industry-value">~38%</div>
+      </div>
+      <div class="industry-detail" data-detail="indian">
+        <strong>Who's leading in India</strong>
+        Eros is reviewing its 3,000-title catalog for AI-assisted adaptation. Collective Artists Network operates an AI studio in Bengaluru. JioStar's AI-generated Mahabharat has 26.5 million views since October 2025. Abundantia opened an $11M AI studio.
+        <div class="cite" style="margin-top: 0.6rem;">Reuters · Modern Diplomacy · April 2026</div>
+      </div>
+      <div class="industry-row" data-row="indie">
+        <div class="industry-label">
+          <strong>Independent production · global</strong>
+          <span class="sublabel">Operational infrastructure deployed</span>
+        </div>
+        <div class="industry-bar-track">
+          <div class="industry-bar-fill low" style="width: 8%;"></div>
+        </div>
+        <div class="industry-value">~8%</div>
+      </div>
+      <div class="industry-detail" data-detail="indie">
+        <strong>The gap</strong>
+        78% of independent filmmakers say AI is critical for leveling the field with major studios. Roughly 8% have actually integrated infrastructure beyond a single tool. The gap between sentiment and action is the largest in any creative industry tracked.
+        <div class="cite" style="margin-top: 0.6rem;">IndieWire · IATSE · 2025–26</div>
+      </div>
+      <div class="industry-row" data-row="tamil">
+        <div class="industry-label">
+          <strong>Tamil independent cinema</strong>
+          <span class="sublabel">Documented adoption · April 2026</span>
+        </div>
+        <div class="industry-bar-track">
+          <div class="industry-bar-fill low" style="width: 2%;"></div>
+        </div>
+        <div class="industry-value">&lt;5%</div>
+      </div>
+      <div class="industry-detail" data-detail="tamil">
+        <strong>What the desk research finds</strong>
+        Zero documented production-house-scale AI deployments among independent Tamil houses as of April 2026. The first house to build infrastructure here defines the category.
+        <div class="cite" style="margin-top: 0.6rem;">Industry desk research · April 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section reveal">
+  <div class="section-marker">
+    <span class="num">§ 03</span>
+    <span class="divider"></span>
+    <span>What studios deploy vs what indies claim</span>
+  </div>
+  <h2 class="headline">AI was supposed to favor the small operator. So far, it is accelerating the largest.</h2>
+  <p>Industry analysis frames AI as democratizing. Evidence runs the other direction. Studios with the most capital are deploying fastest. The houses that would benefit most are moving slowest.</p>
+  <div class="component">
+    <div class="component-header">
+      <div class="component-title">What's deployed vs what's claimed</div>
+      <div class="component-meta">Side by side</div>
+    </div>
+    <div class="component-body">
+      <div class="split-grid">
+        <div class="split-col studio">
+          <div class="split-col-header">Studios — actually deployed</div>
+          <div class="split-fact">
+            <strong>$1B AI partnership · Disney</strong>
+            Defended to shareholders Q1 2026.
+          </div>
+          <div class="split-fact">
+            <strong>3,000 titles under review · Eros</strong>
+            For AI-assisted adaptation.
+          </div>
+          <div class="split-fact">
+            <strong>26.5M views · JioStar Mahabharat</strong>
+            First AI-generated episodic series at scale.
+          </div>
+          <div class="split-fact">
+            <strong>$11M AI studio · Abundantia</strong>
+            Targeting one-third of revenue from AI-assisted production within three years.
+          </div>
+        </div>
+        <div class="split-col indie">
+          <div class="split-col-header">Independents — claimed vs realized</div>
+          <div class="split-fact">
+            <strong>78% claim AI is critical</strong>
+            "For leveling the playing field with major studios."
+          </div>
+          <div class="split-fact">
+            <strong>~8% have integrated</strong>
+            Operational infrastructure beyond a single tool.
+          </div>
+          <div class="split-fact">
+            <strong>30–50% cost reduction available</strong>
+            Projected for indie production within five years if integrated.
+          </div>
+          <div class="split-fact">
+            <strong>Tamil independent cinema · zero</strong>
+            Documented production-house-scale deployments as of April 2026.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section reveal">
+  <div class="section-marker">
+    <span class="num">§ 04</span>
+    <span class="divider"></span>
+    <span>Why now</span>
+  </div>
+  <h2 class="headline">AI capability is at a usable threshold for the first time. The next major shift comes around 2028.</h2>
+  <p>The line below tracks combined AI capability for production-house work — reasoning, video generation, on-premise deployment maturity. Drag the year to see where the field sits at any point.</p>
+  <div class="component">
+    <div class="component-header">
+      <div class="component-title">AI capability for film infrastructure · 2024–2030</div>
+      <div class="component-meta">Drag to scrub</div>
+    </div>
+    <div class="component-body">
+      <div class="traj-display">
+        <span class="traj-label">Year</span>
+        <span class="traj-year-display" id="traj-year">2026</span>
+      </div>
+      <div class="traj-chart">
+        <svg class="traj-svg" viewBox="0 0 700 200" preserveAspectRatio="none">
+          <line class="traj-axis" x1="0" y1="180" x2="700" y2="180"/>
+          <text class="traj-axis-label" x="0" y="196">2024</text>
+          <text class="traj-axis-label" x="115" y="196">2025</text>
+          <text class="traj-axis-label" x="230" y="196">2026</text>
+          <text class="traj-axis-label" x="345" y="196">2027</text>
+          <text class="traj-axis-label" x="460" y="196">2028</text>
+          <text class="traj-axis-label" x="575" y="196">2029</text>
+          <text class="traj-axis-label" x="660" y="196">2030</text>
+          <line class="traj-milestone-line" x1="230" y1="20" x2="230" y2="180"/>
+          <text class="traj-milestone-label" x="234" y="32">Window opens · 2026</text>
+          <line class="traj-milestone-line" x1="460" y1="20" x2="460" y2="180"/>
+          <text class="traj-milestone-label" x="464" y="32">Field reset · 2028</text>
+          <path id="traj-past" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" d="M 0 165 Q 100 150, 200 110 T 400 50 T 600 18 L 700 12"/>
+          <path id="traj-future" fill="none" stroke="var(--ink-faintest)" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4" d="M 0 165 Q 100 150, 200 110 T 400 50 T 600 18 L 700 12"/>
+          <path fill="var(--accent)" fill-opacity="0.06" id="traj-fill" d="M 0 165 Q 100 150, 200 110 T 400 50 T 600 18 L 700 12 L 700 180 L 0 180 Z"/>
+          <line class="traj-vline" id="traj-vline" x1="230" y1="0" x2="230" y2="180"/>
+          <circle class="traj-marker" id="traj-marker" cx="230" cy="100" r="6"/>
+        </svg>
+      </div>
+      <input type="range" min="2024" max="2030" value="2026" step="1" class="traj-slider" id="traj-slider">
+      <div class="traj-slider-labels">
+        <span>2024</span><span>2025</span><span>2026</span><span>2027</span><span>2028</span><span>2029</span><span>2030</span>
+      </div>
+      <div class="traj-readout" id="traj-readout">
+        <em>2026 is the first year</em> all the pieces are in place — reasoning is good enough for real work, video generation is close, on-premise deployment is viable. Houses that build now will have three years of compounded data and tuning before the next major shift.
+      </div>
+    </div>
+    <div class="component-footer">
+      The window opens in 2026 and resets around 2028. Houses building in this window <em>compound system tuning across the reset</em>. Houses that wait start from zero against competitors who didn't.
+    </div>
+  </div>
+</section>
+<section class="section reveal">
+  <div class="section-marker">
+    <span class="num">§ 05</span>
+    <span class="divider"></span>
+    <span>Applied · Vinnaithaandi Varuvaayaa</span>
+  </div>
+  <h2 class="headline">The audience layer, applied retroactively to a film already made.</h2>
+  <p>Reconstructed from public reception data only. Drag along the attention curve below to see what the system would have surfaced at each point in the post-release window.</p>
+  <div class="component">
+    <div class="component-header">
+      <div class="component-title">Audience read · public-data reconstruction</div>
+      <div class="component-meta">Drag the curve</div>
+    </div>
+    <div class="component-body">
+      <div class="audience-film-row">
+        <span class="audience-film-tag">Sample</span>
+        <span class="audience-film-name">Vinnaithaandi Varuvaayaa</span>
+        <span class="audience-film-meta">2010 release · public data only</span>
+      </div>
+      <div class="audience-grid">
+        <div class="audience-block">
+          <h4>Regional sentiment · 0–10</h4>
+          <div class="audience-region"><div class="audience-region-name">Tamil Nadu</div><div class="audience-region-bar"><div class="audience-region-fill" style="width: 94%;"></div></div><div class="audience-region-value">9.4</div></div>
+          <div class="audience-region"><div class="audience-region-name">Diaspora · US/UK</div><div class="audience-region-bar"><div class="audience-region-fill" style="width: 88%;"></div></div><div class="audience-region-value">8.8</div></div>
+          <div class="audience-region"><div class="audience-region-name">Kerala</div><div class="audience-region-bar"><div class="audience-region-fill" style="width: 82%;"></div></div><div class="audience-region-value">8.2</div></div>
+          <div class="audience-region"><div class="audience-region-name">Diaspora · SE Asia</div><div class="audience-region-bar"><div class="audience-region-fill" style="width: 76%;"></div></div><div class="audience-region-value">7.6</div></div>
+          <div class="audience-region"><div class="audience-region-name">Karnataka</div><div class="audience-region-bar"><div class="audience-region-fill" style="width: 71%;"></div></div><div class="audience-region-value">7.1</div></div>
+          <div class="audience-region"><div class="audience-region-name">Andhra · Telangana</div><div class="audience-region-bar"><div class="audience-region-fill" style="width: 65%;"></div></div><div class="audience-region-value">6.5</div></div>
+        </div>
+        <div class="audience-block">
+          <h4>Attention curve · drag to see what the system would surface</h4>
+          <div class="audience-curve-wrap">
+            <svg class="audience-curve-svg" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid meet" id="audience-curve">
+              <line x1="0" y1="130" x2="400" y2="130" stroke="var(--rule)" stroke-width="1"/>
+              <text x="0" y="148" font-size="9" fill="var(--ink-faint)" font-family="JetBrains Mono">DAY 0</text>
+              <text x="125" y="148" font-size="9" fill="var(--ink-faint)" font-family="JetBrains Mono">DAY 30</text>
+              <text x="245" y="148" font-size="9" fill="var(--ink-faint)" font-family="JetBrains Mono">DAY 60</text>
+              <text x="365" y="148" font-size="9" fill="var(--ink-faint)" font-family="JetBrains Mono">DAY 90</text>
+              <path id="curve-path" d="M 10 35 Q 50 18, 90 40 T 170 80 T 250 100 T 330 110 L 390 115" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M 10 35 Q 50 18, 90 40 T 170 80 T 250 100 T 330 110 L 390 115 L 390 130 L 10 130 Z" fill="var(--accent)" opacity="0.08"/>
+              <line x1="55" y1="25" x2="55" y2="130" stroke="var(--blue)" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>
+              <circle cx="55" cy="27" r="3" fill="var(--blue)"/>
+              <text x="62" y="25" font-size="9" fill="var(--blue)" font-family="JetBrains Mono">music release</text>
+              <line x1="200" y1="60" x2="200" y2="130" stroke="var(--green)" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>
+              <circle cx="200" cy="65" r="3" fill="var(--green)"/>
+              <text x="207" y="63" font-size="9" fill="var(--green)" font-family="JetBrains Mono">OTT premiere</text>
+              <line id="scrub-line" x1="200" y1="10" x2="200" y2="130" stroke="var(--accent-bright)" stroke-width="1" opacity="0.7"/>
+              <circle id="scrub-dot" cx="200" cy="90" r="5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+            </svg>
+            <div class="audience-curve-readout" id="audience-readout">
+              <strong>Day 47</strong>
+              The diaspora segment in the US/UK begins re-engaging through OTT viewing. A targeted re-engagement campaign launched here would reach an audience still emotionally invested but losing touch with the marketing cycle.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="component-footer">
+      The system would surface that <em>diaspora audiences engage on a six-week lag</em>. Without infrastructure, that audience disengages. With infrastructure, they remain active when the next film moves through release.
+    </div>
+  </div>
+</section>
+<section class="section reveal">
+  <div class="section-marker">
+    <span class="num">§ 06</span>
+    <span class="divider"></span>
+    <span>What gets built</span>
+  </div>
+  <h2 class="headline">Three layers. All on Ondraga's hardware. Hover any layer to focus it.</h2>
+  <p>The diagram below shows the system in three connected layers. The interface layer is what the team uses daily. The reasoning layer is built specifically for film. The hardware layer sits on-premise, owned by Ondraga.</p>
+  <div class="component">
+    <div class="component-header">
+      <div class="component-title">Three-layer system · hover to focus</div>
+      <div class="component-meta">Architecture</div>
+    </div>
+    <div class="component-body">
+      <div class="arch-svg-wrap">
+        <svg class="arch-svg" id="arch-svg" viewBox="0 0 700 460" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <rect x="40" y="20" width="620" height="380" fill="none" stroke="var(--accent-soft)" stroke-width="1" stroke-dasharray="4 4" rx="4"/>
+          <text x="55" y="42" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="var(--accent)">ALL ON ONDRAGA HARDWARE</text>
+          <g class="arch-tier" data-tier="1">
+            <rect x="80" y="80" width="540" height="80" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="0.5" rx="2"/>
+            <text x="100" y="105" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="var(--accent)">LAYER 1 · INTERFACE</text>
+            <text x="100" y="128" font-family="Newsreader" font-size="14" fill="var(--ink)">Audience CRM · campaigns · project tracking</text>
+            <text x="100" y="146" font-family="Inter" font-size="11" fill="var(--ink-soft)">What the team uses daily · ~70% of system interactions</text>
+            <text x="600" y="105" font-family="JetBrains Mono" font-size="9" fill="var(--ink-faint)" text-anchor="end">~70%</text>
+          </g>
+          <g class="arch-tier" data-tier="2">
+            <rect x="80" y="180" width="540" height="80" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="0.5" rx="2"/>
+            <text x="100" y="205" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="var(--accent)">LAYER 2 · FILM REASONING</text>
+            <text x="100" y="228" font-family="Newsreader" font-size="14" fill="var(--ink)">Cinema-specific intelligence · audience modeling · regional reception</text>
+            <text x="100" y="246" font-family="Inter" font-size="11" fill="var(--ink-soft)">Built for film logic · not generic templates · ~25% of compute load</text>
+            <text x="600" y="205" font-family="JetBrains Mono" font-size="9" fill="var(--ink-faint)" text-anchor="end">~25%</text>
+          </g>
+          <g class="arch-tier" data-tier="3">
+            <rect x="80" y="280" width="540" height="100" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="0.5" rx="2"/>
+            <text x="100" y="305" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="var(--accent)">LAYER 3 · HARDWARE · ON-PREMISE</text>
+            <text x="100" y="328" font-family="Newsreader" font-size="14" fill="var(--ink)">On-site server · owned by Ondraga · data stays local</text>
+            <text x="100" y="346" font-family="Inter" font-size="11" fill="var(--ink-soft)">Reasoning runs via secure link today · transitions to fully local 2026–2028</text>
+            <text x="100" y="362" font-family="Inter" font-size="11" fill="var(--ink-soft)">Data never trains an outside model · outbound flow controlled by Ondraga</text>
+            <text x="600" y="305" font-family="JetBrains Mono" font-size="9" fill="var(--ink-faint)" text-anchor="end">100% local</text>
+          </g>
+          <line x1="350" y1="160" x2="350" y2="180" stroke="var(--accent-soft)" stroke-width="1" marker-end="url(#arch-arrow)"/>
+          <line x1="350" y1="260" x2="350" y2="280" stroke="var(--accent-soft)" stroke-width="1" marker-end="url(#arch-arrow)"/>
+          <text x="350" y="430" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="var(--ink-faint)">All three layers within Ondraga's environment</text>
+        </svg>
+      </div>
+      <div class="arch-caption" id="arch-caption">
+        <div class="arch-caption-block" data-tier="1"><strong>Interface layer</strong><span>Where the team works every day. Dashboards, campaigns, project tracking.</span></div>
+        <div class="arch-caption-block" data-tier="2"><strong>Film reasoning</strong><span>Custom intelligence for film, not generic AI. Tuned to Ondraga's context.</span></div>
+        <div class="arch-caption-block" data-tier="3"><strong>Hardware on-site</strong><span>Server owned by Ondraga. Frontier-now via link, fully local in time.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section reveal">
+  <div class="section-marker">
+    <span class="num">§ 07</span>
+    <span class="divider"></span>
+    <span>How data flows</span>
+  </div>
+  <h2 class="headline">Trust isn't a promise. It's how the system is wired.</h2>
+  <p>Three things flow in. Nothing flows out. The blocked outbound is structural — not policy, not contract, the architecture itself.</p>
+  <div class="component">
+    <div class="component-header">
+      <div class="component-title">Data flow · what's allowed, what's blocked</div>
+      <div class="component-meta">Architecture diagram</div>
+    </div>
+    <div class="component-body">
+      <svg class="trust-svg" viewBox="0 0 700 360" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <marker id="trust-arrow-allowed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <rect x="30" y="40" width="280" height="280" fill="var(--accent-faint)" stroke="var(--accent-soft)" stroke-width="1" stroke-dasharray="4 4" rx="2"/>
+        <text x="50" y="65" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="var(--accent)">ONDRAGA OFFICE</text>
+        <text x="50" y="82" font-family="Newsreader" font-size="14" fill="var(--ink)" font-style="italic">Sovereign zone</text>
+        <rect x="55" y="105" width="230" height="65" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="0.5" rx="2"/>
+        <text x="170" y="130" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1.5" fill="var(--accent)">ON-PREMISE SERVER</text>
+        <text x="170" y="148" text-anchor="middle" font-family="Newsreader" font-size="13" fill="var(--ink)">Reasoning + storage</text>
+        <text x="170" y="164" text-anchor="middle" font-family="Inter" font-size="10" fill="var(--ink-soft)">Hardware owned by Ondraga</text>
+        <rect x="55" y="190" width="230" height="65" fill="var(--bg-card)" stroke="var(--rule)" stroke-width="0.5" rx="2"/>
+        <text x="170" y="215" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1.5" fill="var(--ink-soft)">PRIVATE DATA</text>
+        <text x="170" y="233" text-anchor="middle" font-family="Newsreader" font-size="13" fill="var(--ink)">Records · scripts · operations</text>
+        <text x="170" y="249" text-anchor="middle" font-family="Inter" font-size="10" fill="var(--ink-soft)">Stays on the local server</text>
+        <rect x="390" y="40" width="280" height="280" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="1" rx="2"/>
+        <text x="410" y="65" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="var(--ink-soft)">EXTERNAL FIELD</text>
+        <text x="410" y="82" font-family="Newsreader" font-size="14" fill="var(--ink)" font-style="italic">Public layer</text>
+        <rect x="415" y="105" width="230" height="48" fill="var(--bg-card)" stroke="var(--rule)" stroke-width="0.5" rx="2"/>
+        <text x="530" y="125" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1.5" fill="var(--ink-soft)">FRONTIER MODELS</text>
+        <text x="530" y="143" text-anchor="middle" font-family="Inter" font-size="11" fill="var(--ink-soft)">Reasoning capability</text>
+        <rect x="415" y="165" width="230" height="48" fill="var(--bg-card)" stroke="var(--rule)" stroke-width="0.5" rx="2"/>
+        <text x="530" y="185" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1.5" fill="var(--ink-soft)">PUBLIC RECEPTION</text>
+        <text x="530" y="203" text-anchor="middle" font-family="Inter" font-size="11" fill="var(--ink-soft)">Trade press · audience signals</text>
+        <rect x="415" y="225" width="230" height="48" fill="var(--bg-card)" stroke="var(--rule)" stroke-width="0.5" rx="2"/>
+        <text x="530" y="245" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1.5" fill="var(--ink-soft)">CAPABILITY UPGRADES</text>
+        <text x="530" y="263" text-anchor="middle" font-family="Inter" font-size="11" fill="var(--ink-soft)">Quarterly system refresh</text>
+        <line class="trust-flow-line animated" x1="415" y1="129" x2="287" y2="138" marker-end="url(#trust-arrow-allowed)"/>
+        <text x="350" y="118" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1.2" fill="var(--accent)">REASONING IN</text>
+        <line class="trust-flow-line animated" x1="415" y1="189" x2="287" y2="200" marker-end="url(#trust-arrow-allowed)" style="animation-delay: 0.6s"/>
+        <text x="350" y="180" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1.2" fill="var(--accent)">PUBLIC DATA IN</text>
+        <line class="trust-flow-line animated" x1="415" y1="249" x2="287" y2="260" marker-end="url(#trust-arrow-allowed)" style="animation-delay: 1.2s"/>
+        <text x="350" y="240" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1.2" fill="var(--accent)">UPGRADES IN</text>
+        <line x1="287" y1="290" x2="415" y2="290" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle cx="351" cy="290" r="10" fill="var(--bg-soft)" stroke="var(--red)" stroke-width="1"/>
+        <text x="351" y="294" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="var(--red)">✕</text>
+        <text x="351" y="318" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1.2" fill="var(--red)">PRIVATE DATA OUT — BLOCKED</text>
+      </svg>
+      <div class="trust-legend">
+        <div class="trust-legend-item"><span class="trust-legend-line allowed"></span><span>Inbound · permitted</span></div>
+        <div class="trust-legend-item"><span class="trust-legend-line blocked"></span><span>Outbound · blocked at the architecture level</span></div>
+      </div>
+    </div>
+    <div class="component-footer">
+      The blocked outbound is structural. <em>Private operational data does not leave the local environment</em> regardless of what the system requests, what the contract says, or what changes downstream.
+    </div>
+  </div>
+</section>
+<section class="section reveal">
+  <div class="section-marker">
+    <span class="num">§ 08</span>
+    <span class="divider"></span>
+    <span>What TarsX does</span>
+  </div>
+  <h2 class="headline">A clear role. TarsX builds and operates the system. Ondraga owns it. Creative judgment stays where it belongs.</h2>
+  <p>The engagement is structured around four clear lines. Each one names what TarsX is on the hook for, and what stays with Ondraga. The shape matters more than the size — confusion about role is what makes most consulting engagements fail.</p>
+  <div class="component">
+    <div class="component-header">
+      <div class="component-title">Role definition · what TarsX does and doesn't do</div>
+      <div class="component-meta">Four lines</div>
+    </div>
+    <div class="component-body">
+      <div class="role-grid">
+        <div class="role-block tarsx">
+          <div class="role-header"><span class="role-label">TarsX builds</span><span class="role-num">01</span></div>
+          <div class="role-body"><p>The three-layer system, end to end. Hardware procurement and on-site configuration. The interface layer — CRM, dashboards, project tracking. The reasoning layer, calibrated to Ondraga's voice and reception patterns. The connections to frontier models and public reception data.</p></div>
+        </div>
+        <div class="role-block tarsx">
+          <div class="role-header"><span class="role-label">TarsX operates</span><span class="role-num">02</span></div>
+          <div class="role-body"><p>Quarterly capability upgrades — system stays at the frontier without Ondraga thinking about it. Ongoing tuning of the reasoning layer to Ondraga's evolving operational rhythm. Failure-mode correction in the first ninety days and beyond. The system stays alive because TarsX keeps it alive.</p></div>
+        </div>
+        <div class="role-block ondraga">
+          <div class="role-header"><span class="role-label">TarsX doesn't touch</span><span class="role-num">03</span></div>
+          <div class="role-body"><p>Creative decisions. Film selection. Casting. Script direction. Distribution strategy. Festival positioning. Anything that lives in the room where Ondraga makes the films. The system is an instrument the team uses — not a voice in the room.</p></div>
+        </div>
+        <div class="role-block ondraga">
+          <div class="role-header"><span class="role-label">Ondraga owns</span><span class="role-num">04</span></div>
+          <div class="role-body"><p>The hardware, on day one. The data, always. The system itself, documented and handed over at any point. If the engagement ends, the system continues to run on the work already done. There is no lock-in beyond what the value of the work itself sustains.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="component-footer">
+      The shape: <em>TarsX is on the hook for the system. Ondraga is in charge of the cinema.</em> Anything that blurs that line is something to fix in the engagement, not work around.
+    </div>
+  </div>
+</section>
+<section class="section reveal">
+  <div class="section-marker">
+    <span class="num">§ 09</span>
+    <span class="divider"></span>
+    <span>What year one looks like</span>
+  </div>
+  <h2 class="headline">Four phases over twenty-four months. Each phase compounds on the one before.</h2>
+  <p>Click any phase below to see what gets delivered when. The system delivers value from week three. Each subsequent phase adds depth that doesn't expire.</p>
+  <div class="component">
+    <div class="component-header">
+      <div class="component-title">24-month engagement · click any phase</div>
+      <div class="component-meta">Interactive timeline</div>
+    </div>
+    <div class="component-body">
+      <div class="timeline-container">
+        <div class="timeline-track">
+          <div class="timeline-fill" id="timeline-fill" style="width: 12.5%;"></div>
+          <div class="timeline-marker active" data-phase="1" style="left: 12.5%;"><div class="timeline-marker-label">Phase 1 · M0–3</div></div>
+          <div class="timeline-marker" data-phase="2" style="left: 37.5%;"><div class="timeline-marker-label">Phase 2 · M3–6</div></div>
+          <div class="timeline-marker" data-phase="3" style="left: 62.5%;"><div class="timeline-marker-label">Phase 3 · M6–12</div></div>
+          <div class="timeline-marker" data-phase="4" style="left: 87.5%;"><div class="timeline-marker-label">Phase 4 · M12–24</div></div>
+        </div>
+        <div class="timeline-panel active" data-panel="1">
+          <div class="timeline-panel-header"><span class="timeline-phase-num">i.</span><span class="timeline-phase-title">Foundation · system is live</span><span class="timeline-phase-meta">Months 0–3</span></div>
+          <p style="font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.6rem;">Hardware on-premise. Interface layer working from week three. A retroactive audience read on one prior film as proof. No private data needed in this phase.</p>
+          <div class="timeline-deliverables">
+            <div class="timeline-deliverable"><strong>Hardware deployed</strong>On-premise server live · Ondraga-owned</div>
+            <div class="timeline-deliverable"><strong>Interface live</strong>CRM, project tracker, communication</div>
+            <div class="timeline-deliverable"><strong>Sample audience read</strong>On one Ondraga film · public data only</div>
+            <div class="timeline-deliverable"><strong>Team trained</strong>Daily-cadence usage in place</div>
+          </div>
+          <div class="timeline-stack-summary"><strong>Built so far</strong>Hardware on-site. Interface running. Sample read produced.</div>
+        </div>
+        <div class="timeline-panel" data-panel="2">
+          <div class="timeline-panel-header"><span class="timeline-phase-num">ii.</span><span class="timeline-phase-title">Calibration · system learns Ondraga</span><span class="timeline-phase-meta">Months 3–6</span></div>
+          <p style="font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.6rem;">Reasoning layer tuned to Ondraga's voice and reception patterns. Reception modeling extended across the back catalog. The first active film picks up live audience reads.</p>
+          <div class="timeline-deliverables">
+            <div class="timeline-deliverable"><strong>Reasoning calibrated</strong>Tuned to Ondraga-specific narrative logic</div>
+            <div class="timeline-deliverable"><strong>Catalog reception</strong>Reading across full filmography</div>
+            <div class="timeline-deliverable"><strong>Live film support</strong>Continuous read on current production</div>
+            <div class="timeline-deliverable"><strong>Quarterly upgrade · 1</strong>First capability refresh</div>
+          </div>
+          <div class="timeline-stack-summary"><strong>Compounded so far</strong>Calibrated reasoning + catalog history + live film support layered onto the foundation.</div>
+        </div>
+        <div class="timeline-panel" data-panel="3">
+          <div class="timeline-panel-header"><span class="timeline-phase-num">iii.</span><span class="timeline-phase-title">Compounding · audience persists</span><span class="timeline-phase-meta">Months 6–12</span></div>
+          <p style="font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.6rem;">Fan CRM operational. Diaspora segments activated. If Ondraga elects to add private records, they remain on-site. The system visibly outperforms the first quarter.</p>
+          <div class="timeline-deliverables">
+            <div class="timeline-deliverable"><strong>Fan CRM at scale</strong>Persistent audience across films</div>
+            <div class="timeline-deliverable"><strong>Diaspora activation</strong>Re-engagement protocols for delayed segments</div>
+            <div class="timeline-deliverable"><strong>Optional private data</strong>Stays on-site · Ondraga-controlled</div>
+            <div class="timeline-deliverable"><strong>Quarterly upgrades · 2 + 3</strong>Capability stack at frontier</div>
+          </div>
+          <div class="timeline-stack-summary"><strong>Compounded so far</strong>Fan CRM + diaspora reach + frontier upgrades stacked on calibrated reasoning, catalog, and foundation.</div>
+        </div>
+        <div class="timeline-panel" data-panel="4">
+          <div class="timeline-panel-header"><span class="timeline-phase-num">iv.</span><span class="timeline-phase-title">Sovereign · fully local</span><span class="timeline-phase-meta">Months 12–24</span></div>
+          <p style="font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.6rem;">Reasoning workload moves onto the local server as the open-source frontier matures. Three to four years of compounded data running. The system outperforms infrastructure that begins in 2028.</p>
+          <div class="timeline-deliverables">
+            <div class="timeline-deliverable"><strong>Local model live</strong>Reasoning on the on-premise server</div>
+            <div class="timeline-deliverable"><strong>Compounded depth</strong>Multi-year audience and operational data</div>
+            <div class="timeline-deliverable"><strong>Capability refresh ongoing</strong>Quarterly upgrades sustain frontier alignment</div>
+            <div class="timeline-deliverable"><strong>Full handoff</strong>System documented · Ondraga's asset</div>
+          </div>
+          <div class="timeline-stack-summary"><strong>Compounded so far</strong>Fully sovereign system on multi-year compounded data. Foundation, calibration, fan CRM, sovereign migration — all built and running.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section reveal">
+  <div class="section-marker">
+    <span class="num">§ 10</span>
+    <span class="divider"></span>
+    <span>What's promised, what isn't</span>
+  </div>
+  <h2 class="headline">An honest brief states its limits up front.</h2>
+  <div class="honesty-grid">
+    <div class="honesty-block"><h4>Working from day one</h4><p>Reasoning works. Audience reads at the level shown above are real. The interface layer is mature and in production use elsewhere.</p></div>
+    <div class="honesty-block"><h4>Local migration on a curve</h4><p>Full reasoning workload moving onto local hardware is on a six-to-eighteen-month curve. The on-premise server handles meaningful work today. Full transition is a destination.</p></div>
+    <div class="honesty-block"><h4>Where it'll be wrong</h4><p>Audience reads occasionally missing regional cultural texture. Reasoning sometimes too generic for creative decisions. System needing tuning to Ondraga's rhythm. All correctable.</p></div>
+    <div class="honesty-block"><h4>Not promised</h4><p>The system doesn't pick films, predict opening weekends, or replace creative judgment. It sharpens the judgment of the people using it. The judgment stays with Ondraga.</p></div>
+  </div>
+</section>
+<section class="section reveal">
+  <div class="section-marker">
+    <span class="num">§ 11</span>
+    <span class="divider"></span>
+    <span>Closing</span>
+  </div>
+  <div class="closing-frame">
+    <p class="closing-text">A morning in 2030. The same desk. The same producer. The same questions answered for half a career, in a year that asks more of her than the year before, on a film that matters.</p>
+    <p class="closing-text">She is the figure in the room. The instruments are quiet. They have been improving for four years, on her data, in her building, in her name. She does not think about them. They are the wall behind her.</p>
+    <p class="closing-text">She decides. The decision is hers. It has always been hers. What is different is only this — that she walks out of the room with one fewer thing to wonder about, and with a little more attention left for the parts of the work that nobody but her can do.</p>
+    <div class="closing-mark"></div>
+    <p class="closing-text" style="font-style: normal; color: var(--accent); font-size: 1.05rem;">The film opens. The house is hers. The year is 2030, and she is at the front of it.</p>
+  </div>
+  <div class="sources-frame">
+    <h4>Sources</h4>
+    <div class="sources-list">
+      <span><strong>Microsoft AI Diffusion Report</strong> — January 2026.</span>
+      <span><strong>OECD ICT Database</strong> — January 2026.</span>
+      <span><strong>McKinsey Entertainment Industry Report</strong> — January 2026.</span>
+      <span><strong>Goldman Sachs Research Note</strong> — January 2026.</span>
+      <span><strong>PwC Film Production Survey</strong> — 2025.</span>
+      <span><strong>Reuters / Modern Diplomacy</strong> — March / April 2026.</span>
+      <span><strong>IndieWire Survey</strong> — 2025.</span>
+      <span><strong>IATSE Statement</strong> — 2026.</span>
+      <span><strong>WifiTalents AI Film Industry Report</strong> — Feb 2026.</span>
+      <span><strong>Variety</strong> — 2025.</span>
+    </div>
+  </div>
+</section>
+<footer class="colophon">
+  <div><strong>Prepared by</strong>Nishanth Balu<br>Founder of TarsX<br>tarsx.ai</div>
+  <div><strong>Recipient</strong>Ondraga Entertainment</div>
+  <div><strong>Next surface</strong>Extended brief on request<br>Live system demonstrable</div>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
